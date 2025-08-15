@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Dominio y Rango de funciones🤓</title>
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --background-color: #f0f2f5;
+            --card-background: #ffffff;
+            --text-color: #333;
+            --accent-color: #ffde59;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--card-background);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .function-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .function-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(106, 17, 203, 0.2);
+        }
+        
+        .function-label {
+            position: absolute;
+            left: 20px;
+            top: 18px;
+            font-size: 1.2em;
+            color: #aaa;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .function-input:focus + .function-label,
+        .function-input:not(:placeholder-shown) + .function-label {
+            top: -12px;
+            left: 15px;
+            font-size: 0.9em;
+            background-color: var(--card-background);
+            padding: 0 5px;
+            color: var(--primary-color);
+        }
+
+        .action-button {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .action-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+        }
+
+        #result-area {
+            margin-top: 30px;
+            text-align: left;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            font-size: 1.1em;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            display: none; /* Oculto por defecto */
+        }
+        
+        /* Estilo para que parezca LaTeX */
+        .latex-style {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Analizador de Dominio y Rango de Funciones 🚀</h1>
+        <p>Introduce una función (ej: f(x) = 1/(x-2)) para obtener su dominio, rango y excepciones. Luego, ¡Lo envio a Copilot IA para que te lo explique!</p>
+        <h3>⭐¡EXITO! - Happy Learning⭐</h3>
+        <p></p>
+        <div class="input-group">
+            <input type="text" id="functionInput" class="function-input" placeholder=" " required>
+            <label for="functionInput" class="function-label">f(x) =</label>
+        </div>
+        
+        <button id="generatePromptButton" class="action-button">
+            Analizar y Generar Prompt ✨
+        </button>
+
+        <div id="result-area"></div>
+        <footer class="text-center py-4 mt-8">
+            <p class="text-xs text-slate-500">© 2025 Prof. Felipe Martínez. Todos los derechos reservados. </p>
+            <p class="text-xs text-slate-500">Matemática Activa.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const functionInput = document.getElementById('functionInput');
+            const generatePromptButton = document.getElementById('generatePromptButton');
+            const resultArea = document.getElementById('result-area');
+
+            generatePromptButton.addEventListener('click', () => {
+                const userInput = functionInput.value.trim();
+
+                // Validación simple para verificar si es una función
+                if (!userInput || !/x/i.test(userInput)) {
+                    resultArea.style.display = 'block';
+                    resultArea.innerHTML = '🤔 **¡Atención!** <br>Lo siento, solo estoy programado para determinar el dominio, codominio (rango) y excepciones de una función. Por favor, introduce una ecuación con la variable "x".';
+                    return;
+                }
+
+                // Generar el prompt mejorado
+                const prompt = `Actúa como un experto matemático y tutor para estudiantes de nivel preuniversitario. Tu tarea es analizar la siguiente función que te proporcionaré. Debes determinar y explicar detalladamente los siguientes tres puntos clave:
+
+1.  **Dominio de la Función:**
+    *   Define qué es el dominio en el contexto de esta función.
+    *   Identifica cualquier valor de 'x' que deba ser excluido del dominio (excepciones), como divisiones por cero, raíces cuadradas de números negativos o logaritmos de números no positivos.
+    *   Muestra el procedimiento paso a paso para encontrar estas excepciones.
+    *   Expresa el dominio final utilizando notación de intervalos y notación de conjuntos.
+
+2.  **Codominio (Rango) de la Función:**
+    *   Explica qué es el codominio o rango.
+    *   Describe el método que utilizarás para determinar el rango (por ejemplo, despejando 'x' en términos de 'y', analizando el vértice de una parábola, o evaluando el comportamiento de la función).
+    *   Muestra el desarrollo paso a paso para encontrar el conjunto de todos los posibles valores de 'y'.
+    *   Presenta el rango en notación de intervalos y de conjuntos.
+
+3.  **Excepciones y Puntos Críticos (Asíntotas, Huecos):**
+    *   Resume claramente cuáles son las excepciones del dominio.
+    *   Si existen asíntotas (verticales, horizontales u oblicuas) o huecos en la gráfica, identifícalos y explica cómo los encontraste.
+
+**Función a analizar:**
+f(x) = ${userInput}
+
+**Formato de la Respuesta:**
+*   Utiliza un lenguaje claro, didáctico y amigable, adecuado para un estudiante preuniversitario.
+*   Presenta todos los resultados matemáticos y las notaciones (intervalos, conjuntos, etc.) en un formato similar a LaTeX para una correcta visualización.
+*   Usa emojis 🤓, ✨ y ✅ para hacer la explicación más amena.`;
+
+                // Mostrar el prompt en la página (simulación de resultado)
+                resultArea.style.display = 'block';
+                resultArea.innerHTML = `✅ ¡Prompt generado con éxito! <br><br> <strong>Función a analizar:</strong> <span class="latex-style">${userInput}</span> <br><br> Se abrirá una nueva pestaña para que puedas enviar esta consulta a la IA.`;
+
+                // Crear la URL y abrir en una nueva pestaña
+                const encodedPrompt = encodeURIComponent(prompt);
+                //const aiUrl = `https://copilot.microsoft.com/?q=${encodedPrompt}`; 
+                const aiUrl = `https://www.perplexity.ai/?q=${encodedPrompt}`
+                setTimeout(() => {
+                    window.open(aiUrl, '_blank');
+                }, 1000); // Pequeño retraso para que el usuario lea el mensaje
+            });
+        });
+    </script>
+
+</body>
+</html>

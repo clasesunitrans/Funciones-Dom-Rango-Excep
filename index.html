@@ -210,8 +210,8 @@ f(x) = ${userInput}
 
                 // Crear la URL y abrir en una nueva pestaña
                 const encodedPrompt = encodeURIComponent(prompt);
-                const aiUrl = `https://copilot.microsoft.com/?q=${encodedPrompt}`;
-                
+                //const aiUrl = `https://copilot.microsoft.com/?q=${encodedPrompt}`; 
+                const aiUrl = `https://www.perplexity.ai/?q=${encodedPrompt}`
                 setTimeout(() => {
                     window.open(aiUrl, '_blank');
                 }, 1000); // Pequeño retraso para que el usuario lea el mensaje
